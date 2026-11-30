@@ -1,8 +1,13 @@
 // Back-to-top buttons and the scroll-down arrow on the home page.
 document.querySelectorAll("[data-top]").forEach(b =>
     b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" })));
-  const down = document.querySelector("[data-down]");
-  if (down) down.addEventListener("click", () => document.querySelector(".work").scrollIntoView({ behavior: "smooth" }));
+  // Anything marked data-down (the arrow, and "Work" on the home page) scrolls smoothly to the grid.
+  document.querySelectorAll("[data-down]").forEach(el => el.addEventListener("click", e => {
+    const work = document.querySelector(".work");
+    if (!work) return;
+    e.preventDefault();
+    work.scrollIntoView({ behavior: "smooth" });
+  }));
   const topBtn = document.querySelector(".top");
   window.addEventListener("scroll", () => topBtn.classList.toggle("show", scrollY > 600), { passive: true });
 
