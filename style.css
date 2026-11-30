@@ -14,24 +14,74 @@
   img,video{display:block;max-width:100%}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   
-  /* top bar */
-  header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
-    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 max(3vw,16px);height:52px}
-  header nav,header .social{display:flex;gap:24px;flex-wrap:wrap}
-  header .social{justify-content:flex-end}
-  header a{font-weight:400;font-size:14px;letter-spacing:.02em;padding:12px 0;transition:color .2s}
-  header a:hover,header .brand:hover{color:var(--accent)}
-  .brand{text-transform:uppercase;font-size:14px;font-weight:400;letter-spacing:.04em}
+/* top bar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 max(3vw, 16px);
+  height: 52px;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+}
+
+header .social {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+header a {
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: .02em;
+  padding: 12px 0;
+  transition: color .2s;
+}
+
+header .tagline {
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: .02em;
+  padding: 12px 0;
+}
+
+header a:hover, header .brand:hover {
+  color: var(--accent);
+}
   
   /* intro */
-  .intro{display:flex;flex-direction:column;padding:60px max(3vw,16px) 64px;max-width:900px}
+  .intro{display:flex;flex-direction:column;padding: 30px max(3vw,16px) 24px;max-width:1200px}
   .intro h1{font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin:0 0 36px;text-wrap:balance}
   .intro p{margin:0 0 16px;color:var(--soft);max-width:68ch}
+  .intro-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:clamp(32px,5vw,72px)}
+  /* the panel matches the left column's height exactly: starts at the h1, ends at the buttons */
+  .expertise{height:0;min-height:100%;display:flex;flex-direction:column;overflow:hidden;
+    border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+  .expertise h2{margin:0 0 4px;font-size:13px;font-weight:500;color:var(--ink)}
+  .expertise ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column}
+  .expertise li{flex:1;display:flex;align-items:center;min-height:0;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--soft)}
+  @media(max-width:760px){
+    .intro-body{grid-template-columns:minmax(0,1fr)}
+    .expertise{height:auto;min-height:0}
+    .expertise li{padding:9px 0}
+  }
   .pills{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
   .pills a{background:var(--chip);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:400;transition:background .2s}
   .pills a:hover{background:var(--line)}
+  .pills a{display:inline-flex;align-items:center;gap:8px}
+  .pills .icon{width:16px;height:16px;flex:none}
   .sample{font-size:13px;color:var(--soft);margin-top:24px;opacity:.8}
-  .down{display:block;margin:0 auto 40px;width:44px;height:44px;color:var(--ink);opacity:.7;background:none;border:0;padding:0;cursor:pointer}
+  .down{display:block;margin:0 auto 16px;width:44px;height:44px;color:var(--ink);opacity:.7;background:none;border:0;padding:0;cursor:pointer}
   button.link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
   button.link:hover{color:var(--ink)}
   
@@ -89,14 +139,15 @@
   [hidden]{display:none!important}
   
   @media(max-width:600px){
-    header{grid-template-columns:1fr auto;height:auto;padding-block:4px}
-    header .brand{grid-column:1;grid-row:1;justify-self:start}
-    header nav{grid-column:1/-1;grid-row:2;gap:18px}
-    header .social{grid-column:2;grid-row:1;gap:16px}
+    header{height:auto;padding-block:8px}
+    header nav{gap:18px}
+    header .social{gap:16px}
     .grid,.more .grid{grid-template-columns:minmax(0,1fr)}
     .over{opacity:1;background:linear-gradient(transparent 55%,rgba(0,0,0,.65));justify-content:flex-end;align-items:flex-start;text-align:left}
     .script{grid-template-columns:minmax(0,1fr);gap:2px}.script dd{margin-bottom:12px}
   }
+
+  
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   
   /* side-by-side images with descriptions (Yo Umeda-style) */
@@ -110,3 +161,8 @@
   /* banner / spirit image on the home page */
   .banner{height:clamp(130px,26vh,290px);overflow:hidden;background:var(--chip)}
   .banner img{width:100%;height:100%;object-fit:cover;object-position:center}
+  /* click-to-load YouTube preview */
+  .yt{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;display:block}
+  .yt img{width:100%;height:100%;object-fit:cover}
+  .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));transition:transform .2s}
+  .yt:hover .yt-play,.yt:focus-visible .yt-play{transform:translate(-50%,-50%) scale(1.08)}
