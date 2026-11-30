@@ -166,3 +166,30 @@ header a:hover, header .brand:hover {
   .yt img{width:100%;height:100%;object-fit:cover}
   .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));transition:transform .2s}
   .yt:hover .yt-play,.yt:focus-visible .yt-play{transform:translate(-50%,-50%) scale(1.08)}
+
+  /* about / cv page */
+  .about{max-width:920px;margin:0 auto;padding:clamp(40px,6vw,72px) max(3vw,16px) 24px}
+  .about-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+  .portrait{width:clamp(140px,18vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--chip)}
+  .about-head h1{font-weight:500;font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0}
+  .about-head .role{margin:4px 0 16px;color:var(--soft);font-size:15px}
+  .about-head p{margin:0 0 12px;color:var(--soft);max-width:60ch}
+  .about-head .pills{margin-top:20px}
+  .pills a.pill-dark{background:var(--ink);color:var(--bg)}
+  .pills a.pill-dark:hover{background:var(--soft)}
+  .sample-note{font-size:13px;color:var(--soft);opacity:.8;margin:40px 0 0}
+  .cv{border-top:1px solid var(--line);margin-top:40px;padding-top:28px}
+  .cv h2{font-size:13px;font-weight:500;letter-spacing:.02em;margin:0 0 20px;color:var(--ink)}
+  .cv-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 32px;margin-bottom:24px}
+  .cv-when{font-size:14px;color:var(--soft);white-space:nowrap}
+  .cv h3{font-size:16px;font-weight:500;margin:0}
+  .cv-where{margin:2px 0 8px;color:var(--soft);font-size:14px}
+  .cv-row ul{margin:0;padding-left:18px;color:var(--soft);font-size:14px}
+  .cv-row li{margin-bottom:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{background:var(--chip);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:400}
+  header a[aria-current=page]{color:var(--accent)}
+  @media(max-width:600px){
+    .about-head{grid-template-columns:minmax(0,1fr);justify-items:start}
+    .cv-row{grid-template-columns:minmax(0,1fr);gap:2px}
+  }
