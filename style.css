@@ -61,7 +61,7 @@ header a:hover, header .brand:hover {
   
   /* intro */
   .intro{display:flex;flex-direction:column;padding: 30px max(3vw,16px) 24px;max-width:1200px}
-  .intro h1{font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin:0 0 36px;text-wrap:balance}
+  .intro h1{font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin:0 0 10px;text-wrap:balance}
   .intro p{margin:0 0 16px;color:var(--soft);max-width:68ch}
   .intro-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:clamp(32px,5vw,72px)}
   /* the panel matches the left column's height exactly: starts at the h1, ends at the buttons */
@@ -193,3 +193,18 @@ header a:hover, header .brand:hover {
     .about-head{grid-template-columns:minmax(0,1fr);justify-items:start}
     .cv-row{grid-template-columns:minmax(0,1fr);gap:2px}
   }
+
+.cv-cat{white-space:normal}
+.cv-clients{margin:0 0 14px;font-size:14px;line-height:1.6}
+/* four-across gallery (small print ads): 4 on desktop, 2 on tablets, 1 on phones */
+.gallery.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.gallery.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.gallery.cols-4{grid-template-columns:minmax(0,1fr)}}
+
+/* underlined text links inside the home intro, e.g. "More about me." */
+.intro p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.intro p a:hover{color:var(--accent)}
+
+/* two-column gallery, capped so small print ads aren't stretched past their real size */
+.gallery.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px;margin-inline:auto}
+@media(max-width:600px){.gallery.cols-2{grid-template-columns:minmax(0,1fr);margin-inline:max(5vw,20px)}}
